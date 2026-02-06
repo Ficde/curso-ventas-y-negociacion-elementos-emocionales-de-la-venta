@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Elementos emocionales de la venta</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Claves personales y emocionales para vender mejor: mentalidad de éxito, metas claras, motivación, necesidades del cliente, persuasión y trato respetuoso en la venta.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Análisis de autopercepción, gestión del tiempo, uso ético de la persuasión, reciprocidad, prueba social, empatía, escasez y contraste perceptual en las decisiones del cliente.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Situaciones reales de venta: primer contacto, manejo de fricción, valor previo, prueba social, autoridad, escasez, compromisos escalonados y cuidado del vínculo al persuadir.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Ejercitación aplicada: preparación de interacciones, mini guiones de valor, construcción de argumentos necesidad→beneficio, evaluación de frases y uso práctico de prueba social, escasez y cierre respetuoso.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+      // ===== ACTIVIDADES: Emociones del vendedor ===
+
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+
+  sintesis: [
+    {
+      type: 'text',
+      badge: 'Mentalidad',
+      title: 'Mentalidad de éxito en ventas',
+      instruction: 'Explicá cómo influye “comportarte como una persona exitosa” en tus resultados de venta.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('forma en que actuas') || v.includes('forma en que actuás') || v.includes('conducta')) &&
+          (v.includes('moldea') || v.includes('influye')) &&
+          (v.includes('constancia') || v.includes('habitos') || v.includes('hábitos')) &&
+          (v.includes('energia') || v.includes('energía') || v.includes('enfoque')) &&
+          (v.includes('aumenta la probabilidad') || v.includes('resultados similares') || v.includes('resultados de exito'))
+        );
+      },
+      tutor: 'Pensá en la idea de “actuar como” para sostener hábitos y decisiones.',
+      explanation: 'La forma en que actuás moldea tu constancia, tu energía y tu enfoque. Sostener conductas coherentes con el éxito aumenta la probabilidad de obtener resultados similares.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Metas',
+      title: 'Metas claras y planificación',
+      instruction: 'Respondé por qué definir con precisión lo que querés y planificar el camino mejora el desempeño comercial.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('meta precisa') || v.includes('metas claras') || v.includes('definir con precision')) &&
+          (v.includes('orienta decisiones diarias') || v.includes('guia decisiones') || v.includes('orientar acciones')) &&
+          (v.includes('organizar acciones concretas') || v.includes('planificar acciones')) &&
+          (v.includes('reduce improvisacion') || v.includes('reduce improvisación')) &&
+          (v.includes('corregir el rumbo') || v.includes('ajustar el rumbo'))
+        );
+      },
+      tutor: 'Sin meta clara, el esfuerzo se dispersa y no se puede medir avance.',
+      explanation: 'Una meta precisa orienta decisiones diarias y permite organizar acciones concretas. Planificar reduce improvisación y te da criterios para corregir el rumbo.' // [file:28]
+    },
+    {
+      type: 'checklist',
+      badge: 'Hábitos',
+      title: 'Hábitos del vendedor efectivo',
+      instruction: 'Marcá los hábitos que fortalecen un perfil comercial sólido.',
+      items: [
+        { text: 'Pagar el precio del éxito con trabajo constante', correct: true },
+        { text: 'Abandonar una meta cuando aparece la primera dificultad', correct: false },
+        { text: 'Comprometerse a aprender toda la vida', correct: true },
+        { text: 'Seguir a líderes y modelar buenas prácticas', correct: true }
+      ],
+      tutor: 'Elegí lo que sostiene mejora continua, disciplina y ejemplo.',
+      explanation: 'Los hábitos que consolidan ventas son los que sostienen constancia, aprendizaje y estándares altos.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Emoción y lógica',
+      title: 'Decisiones de compra: emoción y lógica',
+      instruction: 'Explicá por qué se dice que la compra es emocional y luego se justifica con lógica.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('compra es emocional') || v.includes('primero es emocional')) &&
+          (v.includes('necesidades') || v.includes('deseos') || v.includes('percepciones')) &&
+          (v.includes('luego') || v.includes('despues')) &&
+          (v.includes('argumentos racionales') || v.includes('justifica con logica') || v.includes('lógica')) &&
+          (v.includes('frente a si mismo') || v.includes('ante si mismo') || v.includes('frente a otros'))
+        );
+      },
+      tutor: 'Primero aparece el “quiero / me sirve”, después el “por qué”.',
+      explanation: 'La elección suele nacer de necesidades, deseos y percepciones. Luego la persona busca argumentos racionales para sostener esa decisión frente a sí misma y otros.' // [file:28]
+    },
+    {
+      type: 'blanks',
+      badge: 'Motivación',
+      title: 'Motivación y visualización',
+      instruction:
+        'Completá las frases.<br><br>' +
+        'Visualizar las metas como si ya estuvieran logradas fortalece la __________ y la acción diaria.<br>' +
+        'Pensar y hablar sobre lo que deseás ayuda a romper __________ que te imponés.',
+      blanks: ['motivacion', 'limites'],
+      tutor: 'Enfocate en empuje interno y en barreras autoimpuestas.',
+      explanation: 'Visualizar y sostener el foco fortalece la motivación y ayuda a superar límites personales.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Necesidades',
+      title: 'Necesidades del cliente',
+      instruction: 'Describí dos necesidades comunes que podés activar en un argumento de venta y explicá por qué funcionan.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneDosNecesidades =
+          (v.includes('seguridad') && v.includes('reduce incertidumbre')) ||
+          (v.includes('crecimiento personal') && v.includes('promete mejora')) ||
+          (v.includes('prestigio') && v.includes('imagen') && v.includes('reconocimiento'));
+        return tieneDosNecesidades;
+      },
+      tutor: 'Elegí necesidades “humanas” y conectalas con beneficios concretos.',
+      explanation: 'Seguridad funciona porque reduce incertidumbre y riesgo percibido. Crecimiento personal funciona porque promete mejora y transformación, lo que vuelve atractiva la propuesta.' // [file:28]
+    },
+    {
+      type: 'checklist',
+      badge: 'Argumento',
+      title: 'Enfoque del argumento comercial',
+      instruction: 'Marcá acciones que ayudan a alinear el producto con lo que el cliente necesita.',
+      items: [
+        { text: 'Hacer preguntas que lleven a detectar necesidades', correct: true },
+        { text: 'Mostrar beneficios relacionados con esas necesidades', correct: true },
+        { text: 'Hablar solo del producto sin vincularlo a la persona', correct: false },
+        { text: 'Comprobar si la necesidad se suple con lo ofrecido', correct: true }
+      ],
+      tutor: 'Buscá lo que conecta: necesidad → beneficio → decisión.',
+      explanation: 'Alinear necesidades con beneficios aumenta claridad y reduce resistencias.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Imagen',
+      title: 'Presentación personal y confianza',
+      instruction: 'Explicá por qué la presentación personal del vendedor impacta en la decisión del cliente.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('presentacion personal') || v.includes('imagen')) &&
+          (v.includes('confianza inicial') || v.includes('primera impresion') || v.includes('primera impresión')) &&
+          (v.includes('credibilidad percibida') || v.includes('credibilidad')) &&
+          (v.includes('reduce dudas') || v.includes('reduce desconfianza') || v.includes('facilita apertura'))
+        );
+      },
+      tutor: 'Antes de escuchar el mensaje, la gente “lee” señales.',
+      explanation: 'La presentación influye en la confianza inicial y en la credibilidad percibida. Una imagen cuidada y coherente reduce dudas y facilita la apertura al diálogo.' // [file:28]
+    },
+    {
+      type: 'traffic',
+      badge: 'Persuasión',
+      title: 'Persuasión aplicada a ventas',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+      items: [
+        { text: 'Dar algo valioso antes de pedir puede aumentar la probabilidad de compra', color: 'green' },
+        { text: 'La escasez hace que una oportunidad se perciba menos valiosa', color: 'red' },
+        { text: 'La autoridad influye cuando se percibe experiencia auténtica', color: 'green' }
+      ],
+      tutor: 'Pensá en qué dispara obligación, valor percibido y confianza.',
+      explanation: 'Reciprocidad y autoridad fortalecen influencia; la escasez suele elevar el valor percibido.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Trato',
+      title: 'Trato con el cliente y fricción',
+      instruction: 'Respondé por qué criticar, condenar o quejarse puede arruinar una interacción comercial.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('criticar') || v.includes('condenar') || v.includes('quejarse')) &&
+          (v.includes('hiere el orgullo') || v.includes('afecta el orgullo') || v.includes('ataca la autoestima')) &&
+          (v.includes('actitud negativa') || v.includes('cierra la puerta') || v.includes('bloquea la relacion') || v.includes('bloquea la relación'))
+        );
+      },
+      tutor: 'Una frase puede activar defensa y cerrar la puerta.',
+      explanation: 'La crítica puede herir el orgullo y generar una actitud negativa hacia el vendedor. Un trato cuidadoso protege el vínculo y mantiene predisposición a escuchar.' // [file:28]
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Autopercepción',
+      title: 'Autopercepción y rendimiento',
+      instruction: 'Analizá cómo la imagen que tenés de vos mismo puede influir en tu constancia y tus resultados.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('autopercepcion') || v.includes('autopercepción') || v.includes('imagen de vos mismo')) &&
+          (v.includes('influye en la persistencia') || v.includes('influye en la constancia')) &&
+          (v.includes('tolerancia al error') || v.includes('manejo del error')) &&
+          (v.includes('si te percibis capaz') || v.includes('si te percibís capaz')) 
+        );
+      },
+      tutor: 'Pensá en cómo te hablás cuando algo no sale.',
+      explanation: 'La autopercepción influye en la persistencia y en la tolerancia al error. Si te percibís capaz, sostenés hábitos y seguís intentando con mejor enfoque.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Tiempo',
+      title: 'Gestión del tiempo en ventas',
+      instruction: 'Explicá por qué “usar bien el tiempo” es clave en ventas y qué riesgo aparece si no lo gestionás.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('tiempo') &&
+          (v.includes('activo') || v.includes('recurso')) &&
+          (v.includes('sostiene prospeccion') || v.includes('prospección') || v.includes('seguimiento') || v.includes('cierre')) &&
+          (v.includes('si no se gestiona') || v.includes('si no lo gestionas') || v.includes('si no lo gestionás')) &&
+          (v.includes('dispersion') || v.includes('dispersión') || v.includes('baja calidad del contacto'))
+        );
+      },
+      tutor: 'Vendés con acciones: si el tiempo se fuga, la venta también.',
+      explanation: 'El tiempo es el recurso que sostiene prospección, seguimiento y cierre. Si no se gestiona, aparece dispersión y baja la calidad del contacto comercial.' // [file:28]
+    },
+    {
+      type: 'checklist',
+      badge: 'Ética',
+      title: 'Ética y persuasión',
+      instruction: 'Marcá prácticas que se alinean con un uso ético de la persuasión.',
+      items: [
+        { text: 'Buscar ayudar y aportar valor real antes de pedir', correct: true },
+        { text: 'Provocar obligación con regalos sin utilidad para manipular', correct: false },
+        { text: 'Usar principios para construir relación a largo plazo', correct: true },
+        { text: 'Ajustar el mensaje a intereses reales del cliente', correct: true }
+      ],
+      tutor: 'Pensá en “ganar hoy” vs “construir confianza”.',
+      explanation: 'La persuasión ética aporta valor, respeta al cliente y fortalece relación sostenible.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Reciprocidad',
+      title: 'Por qué funciona la reciprocidad',
+      instruction: 'Analizá por qué un favor previo puede generar sensación de deuda y aumentar la predisposición a aceptar un pedido.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('reciprocidad')) &&
+          (v.includes('sensacion de deuda') || v.includes('sensación de deuda') || v.includes('obligacion psicologica') || v.includes('obligación psicológica')) &&
+          (v.includes('presion social') || v.includes('presión social') || v.includes('coherencia personal')) &&
+          (v.includes('empuja a responder positivamente') || v.includes('predisposicion a aceptar') || v.includes('predisposición a aceptar'))
+        );
+      },
+      tutor: 'No es magia: es presión social y coherencia personal.',
+      explanation: 'La reciprocidad genera obligación psicológica de devolver el favor. Esa carga empuja a responder positivamente aun cuando la actitud hacia quien pide no sea fuerte.' // [file:28]
+    },
+    {
+      type: 'blanks',
+      badge: 'Intereses',
+      title: 'Argumento alineado a intereses',
+      instruction:
+        'Completá las frases.<br><br>' +
+        'Si el cliente valora la calidad, el argumento debe enfocarse en __________ y resultados.<br>' +
+        'Un compromiso pequeño puede abrir la puerta a una venta __________ más adelante.',
+      blanks: ['beneficios', 'mayor'],
+      tutor: 'Pensá en alineación y en escalera de decisiones.',
+      explanation: 'Alinear intereses mejora la persuasión y el compromiso previo facilita decisiones mayores.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Prueba social',
+      title: 'Aprobación social y decisión',
+      instruction: 'Explicá por qué ver a otros haciendo algo puede influir en la decisión de compra.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('prueba social') || v.includes('aprobacion social') || v.includes('aprobación social')) &&
+          (v.includes('lo que otros hacen') || v.includes('ver a otros')) &&
+          (v.includes('senal de lo correcto') || v.includes('señal de lo correcto') || v.includes('seguro')) &&
+          (v.includes('reduce incertidumbre') || v.includes('reduce duda') || v.includes('acelera la decision') || v.includes('acelera la decisión'))
+        );
+      },
+      tutor: 'Cuando hay duda, miramos “qué hacen los demás”.',
+      explanation: 'La gente toma lo que otros hacen como señal de lo correcto o seguro. Esa validación reduce incertidumbre y acelera la decisión.' // [file:28]
+    },
+    {
+      type: 'checklist',
+      badge: 'Empatía',
+      title: 'Factores que aumentan empatía',
+      instruction: 'Marcá factores que aumentan la empatía y la influencia interpersonal.',
+      items: [
+        { text: 'Familiaridad y confianza previa', correct: true },
+        { text: 'Cumplidos y trato amigable', correct: true },
+        { text: 'Aumentar distancia y frialdad para “imponer respeto”', correct: false },
+        { text: 'Similaridad con el público objetivo', correct: true }
+      ],
+      tutor: 'Elegí lo que genera cercanía y sensación de “me entiende”.',
+      explanation: 'La empatía crece con cercanía, buen trato y puntos en común, y eso aumenta la influencia.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Escasez',
+      title: 'Escasez y valor percibido',
+      instruction: 'Analizá por qué una oportunidad limitada puede percibirse como más valiosa que una disponible siempre.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('escasez')) &&
+          (v.includes('disponibilidad limitada') || v.includes('oportunidad limitada')) &&
+          (v.includes('dispara urgencia') || v.includes('aumenta urgencia') || v.includes('eleva valor percibido')) &&
+          (v.includes('miedo a perder') || v.includes('si no actua ahora pierde') || v.includes('si no actúa ahora, pierde'))
+        );
+      },
+      tutor: 'El miedo a perder suele pesar más que el deseo de ganar.',
+      explanation: 'La disponibilidad limitada dispara urgencia y eleva valor percibido. La persona siente que si no actúa ahora, pierde una oportunidad.' // [file:28]
+    },
+    {
+      type: 'traffic',
+      badge: 'Contraste',
+      title: 'Contraste perceptual',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+      items: [
+        { text: 'Un pedido grande previo puede hacer que uno menor parezca más aceptable', color: 'green' },
+        { text: 'Si el primer pedido es exagerado, la técnica puede volverse en contra', color: 'green' },
+        { text: 'El contraste perceptual no influye en decisiones cotidianas', color: 'red' }
+      ],
+      tutor: 'Pensá en cómo cambia la percepción según el “antes y después”.',
+      explanation: 'El contraste altera la percepción del esfuerzo; si es excesivo, genera desconfianza.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Deseo',
+      title: 'Deseo del cliente vs características',
+      instruction: 'Respondé por qué “despertar un deseo” suele ser más efectivo que solo informar características del producto.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('despertar un deseo') || v.includes('activar deseo')) &&
+          (v.includes('activa motivacion') || v.includes('activa motivación') || v.includes('activa interes') || v.includes('activa interés')) &&
+          (v.includes('beneficios se vuelven relevantes') || v.includes('vuelve relevantes los beneficios')) &&
+          (v.includes('sin deseo la informacion es ruido') || v.includes('sin deseo la información se percibe como catalogo') || v.includes('“catálogo”'))
+        );
+      },
+      tutor: 'Las características importan cuando conectan con algo que la persona quiere.',
+      explanation: 'El deseo activa motivación y atención, y vuelve relevantes los beneficios. Sin deseo, la información se percibe como ruido o “catálogo”.' // [file:28]
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Primer contacto',
+      title: 'Detectar necesidades en cliente indeciso',
+      instruction: 'Leé la situación y respondé qué dos preguntas harías para identificar por qué compra y qué necesita.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('que busca resolver') &&
+          (v.includes('que valora mas') || v.includes('que valoras mas') || v.includes('que es lo mas importante')) &&
+          (v.includes('precio') || v.includes('calidad') || v.includes('seguridad') || v.includes('prestigio'))
+        );
+      },
+      tutor: 'Preguntá para entender: motivo de compra + criterio de elección.',
+      explanation: 'Harías preguntas sobre qué busca resolver (necesidad) y qué valora más (precio, calidad, seguridad, prestigio). Eso guía un argumento alineado.' // [file:28]
+    },
+    {
+      type: 'traffic',
+      badge: 'Fricción',
+      title: 'Conversación sin fricción',
+      instruction: 'Indicá si las conductas son correctas o incorrectas en una interacción sensible.',
+      items: [
+        { text: 'Evitar críticas directas y enfocarse en comprender la preocupación del cliente', color: 'green' },
+        { text: 'Marcarle al cliente que “está equivocado” para que entre en razón', color: 'red' },
+        { text: 'Hacerlo sentir importante con aprecio sincero y concreto', color: 'green' }
+      ],
+      tutor: 'En ventas, la relación abre la puerta; el choque la cierra.',
+      explanation: 'Cuidar el orgullo y dar aprecio sincero mejora predisposición y escucha.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Reciprocidad práctica',
+      title: 'Propuesta con valor previo',
+      instruction: 'Un cliente “solo está mirando”. Explicá qué podrías ofrecerle primero para generar reciprocidad sin manipular.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('informacion practica') || v.includes('información práctica') || v.includes('recurso util') || v.includes('recurso útil')) &&
+          (v.includes('relacionado con su necesidad') || v.includes('pensado para esa persona')) &&
+          (v.includes('genuino') || v.includes('sin condicionarlo a comprar') || v.includes('sin condicion a compra'))
+        );
+      },
+      tutor: 'Que sea útil, específico y pensado para esa persona.',
+      explanation: 'Ofrecerías información práctica o un recurso útil relacionado con su necesidad (guía breve, recomendación concreta) de forma genuina y no condicionada a comprar.' // [file:28]
+    },
+    {
+      type: 'checklist',
+      badge: 'Prueba social',
+      title: 'Prueba social en una oferta nueva',
+      instruction: 'Marcá acciones que podrían aumentar confianza cuando el producto es poco conocido.',
+      items: [
+        { text: 'Usar testimonios con nombre y relación con el público objetivo', correct: true },
+        { text: 'Ocultar referencias para que “no comparen”', correct: false },
+        { text: 'Mostrar cuántas personas lo usan o lo eligieron', correct: true },
+        { text: 'Presentar casos parecidos al cliente (similitud)', correct: true }
+      ],
+      tutor: 'La gente duda menos cuando ve evidencia cercana y creíble.',
+      explanation: 'La prueba social reduce incertidumbre y acelera decisión cuando hay señales confiables.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Autoridad',
+      title: 'Autoridad sin soberbia',
+      instruction: 'Respondé cómo mostrar autoridad de forma auténtica sin “aplastar” al cliente.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('presentar credenciales') || v.includes('mostrar experiencia') || v.includes('evidencia pertinente')) &&
+          (v.includes('problema del cliente') || v.includes('situacion del cliente')) &&
+          (v.includes('invitar a preguntar') || v.includes('abrir a preguntas')) &&
+          (v.includes('experta y genuina') || v.includes('experta y autentica') || v.includes('experiencia autentica'))
+        );
+      },
+      tutor: 'Autoridad es claridad + prueba, no prepotencia.',
+      explanation: 'Presentarías credenciales o evidencia pertinente al problema del cliente y lo invitarías a preguntar. La autoridad funciona cuando se percibe experta y genuina.' // [file:28]
+    },
+    {
+      type: 'traffic',
+      badge: 'Escasez',
+      title: 'Escasez bien aplicada',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas sobre crear escasez.',
+      items: [
+        { text: 'Limitar tiempo o cantidad puede aumentar valor percibido si se comunica con claridad', color: 'green' },
+        { text: 'Decir “últimas unidades” sin sustento siempre funciona igual', color: 'red' },
+        { text: 'Una cuenta regresiva puede reforzar una oferta por tiempo limitado', color: 'green' }
+      ],
+      tutor: 'La escasez sirve cuando es creíble y coherente.',
+      explanation: 'La escasez aumenta urgencia si es real y bien comunicada; si se exagera, se pierde confianza.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Compromiso',
+      title: 'Compromiso escalonado',
+      instruction: 'Explicá cómo usar un compromiso pequeño para facilitar una decisión mayor sin presionar.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('compromiso pequeño') || v.includes('paso pequeño')) &&
+          (v.includes('demo') || v.includes('prueba') || v.includes('registro') || v.includes('compra inicial')) &&
+          (v.includes('consistencia') || v.includes('consistencia personal')) &&
+          (v.includes('luego ofrecer la opcion mayor') || v.includes('luego ofrecer la opción mayor') || v.includes('despues ofrecer algo mayor'))
+        );
+      },
+      tutor: 'Primero un “sí” fácil y alineado; después lo más grande.',
+      explanation: 'Proponés una acción menor (demo, prueba, registro, compra inicial) para generar consistencia y luego ofrecés la opción mayor conectándola con ese primer paso.' // [file:28]
+    },
+    {
+      type: 'checklist',
+      badge: 'Empatía práctica',
+      title: 'Empatía que vende',
+      instruction: 'Marcá conductas que aumentan empatía durante la conversación comercial.',
+      items: [
+        { text: 'Interesarte por lo que le preocupa y desea', correct: true },
+        { text: 'Hacer la charla impersonal para “mantener distancia”', correct: false },
+        { text: 'Usar un tono amigable y personalizado', correct: true },
+        { text: 'Buscar puntos en común con el cliente', correct: true }
+      ],
+      tutor: 'Empatía es “te entiendo” + “estoy acá para ayudarte”.',
+      explanation: 'La empatía crece con interés real, trato cálido y conexión, y eso facilita influencia.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Contraste en negociación',
+      title: 'Contraste perceptual en negociación',
+      instruction: 'Un cliente rechaza tu propuesta principal. Respondé cómo podrías reordenar ofertas para que una alternativa se perciba más accesible.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('presentar primero una opcion superior') ||
+          v.includes('presentar primero una opción superior') ||
+          (v.includes('opcion mas completa') && v.includes('luego una alternativa mas acotada'))
+        );
+      },
+      tutor: 'Cambiá el marco: primero algo más alto, luego lo razonable.',
+      explanation: 'Podrías presentar primero una opción superior (más completa) y luego una alternativa más acotada. El contraste puede hacer que la segunda se perciba más conveniente.' // [file:28]
+    },
+    {
+      type: 'traffic',
+      badge: 'Límites',
+      title: 'Persuasión con límites',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+      items: [
+        { text: 'Si el cliente se siente manipulado, baja la confianza y se corta la relación', color: 'green' },
+        { text: 'La persuasión es efectiva solo si se fuerza al otro a decidir rápido', color: 'red' },
+        { text: 'Usar estos principios con ética puede construir negocios a largo plazo', color: 'green' }
+      ],
+      tutor: 'Persuadir no es empujar: es influir con valor y respeto.',
+      explanation: 'La persuasión sostenible cuida confianza y evita presión engañosa.' // [file:28]
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Preparación',
+      title: 'Preparación de una interacción',
+      instruction: 'Marcá lo que conviene preparar antes de una conversación de venta.',
+      items: [
+        { text: 'Identificar posibles necesidades a las que puede apelar la propuesta', correct: true },
+        { text: 'Definir un argumento único sin importar quién sea el cliente', correct: false },
+        { text: 'Pensar beneficios concretos para esas necesidades', correct: true },
+        { text: 'Cuidar presentación personal y señales de credibilidad', correct: true }
+      ],
+      tutor: 'Preparar no es memorizar: es tener claridad y criterio.',
+      explanation: 'La preparación mejora claridad, confianza y alineación con el cliente.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Guion',
+      title: 'Mini guion de valor',
+      instruction: 'Redactá un mensaje breve (2–3 líneas) ofreciendo algo útil antes de pedir una reunión o compra.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('te comparto') || v.includes('te envío') || v.includes('quiero acercarte')) &&
+          (v.includes('recomendacion concreta') || v.includes('recomendación concreta') || v.includes('recurso util') || v.includes('recurso útil')) &&
+          (v.includes('si te sirve') || v.includes('si te resulta util')) &&
+          (v.includes('vemos juntos') || v.includes('te muestro alternativas') || v.includes('te muestro dos opciones'))
+        );
+      },
+      tutor: 'Ofrecé algo específico y pedí permiso para el siguiente paso.',
+      explanation: 'Ejemplo: “Te comparto una recomendación concreta para resolver X (en 1 minuto). Si te sirve, ¿querés que lo veamos juntos y te muestro dos alternativas posibles?”.' // [file:28]
+    },
+    {
+      type: 'blanks',
+      badge: 'Argumento',
+      title: 'Necesidad → beneficio',
+      instruction:
+        'Completá las frases.<br><br>' +
+        'Si el cliente busca seguridad, conviene reforzar garantías y reducir la __________.<br>' +
+        'Si el cliente busca prestigio, conviene resaltar diferencial y __________ percibido.',
+      blanks: ['incertidumbre', 'estatus'],
+      tutor: 'Una apunta al “miedo a perder”, la otra al “cómo me ven”.',
+      explanation: 'Conectar necesidad con beneficio vuelve el mensaje más convincente.' // [file:28]
+    },
+    {
+      type: 'traffic',
+      badge: 'Frases',
+      title: 'Evaluación de frases del vendedor',
+      instruction: 'Indicá si las frases son correctas o incorrectas para cuidar el vínculo.',
+      items: [
+        { text: '“Entiendo tu duda, contame qué te preocupa y lo vemos juntos”', color: 'green' },
+        { text: '“Eso no es así, estás confundido”', color: 'red' },
+        { text: '“Valoro tu tiempo: te muestro opciones según lo que priorices”', color: 'green' }
+      ],
+      tutor: 'Elegí frases que abren conversación, no que generan defensa.',
+      explanation: 'La escucha y el respeto sostienen la relación y mejoran la respuesta del cliente.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Prueba social',
+      title: 'Prueba social concreta',
+      instruction: 'Describí dos formas de usar aprobación social para aumentar confianza (sin exagerar).',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('testimonios') || v.includes('casos reales')) &&
+          (v.includes('nombre') || v.includes('contexto similar')) &&
+          (v.includes('cifras') || v.includes('cuantas personas lo usan') || v.includes('resultados concretos'))
+        );
+      },
+      tutor: 'Que se note que “otros como yo” lo eligieron.',
+      explanation: 'Ejemplos: usar testimonios con nombre y contexto similar al del cliente, y mostrar cifras o casos reales de uso que reflejen resultados y reduzcan incertidumbre.' // [file:28]
+    },
+    {
+      type: 'checklist',
+      badge: 'Escasez',
+      title: 'Escasez con credibilidad',
+      instruction: 'Marcá opciones que crean escasez de manera clara y verificable.',
+      items: [
+        { text: 'Limitar cantidad de unidades disponibles', correct: true },
+        { text: 'Prometer “última oportunidad” todos los días', correct: false },
+        { text: 'Limitar tiempo con fecha y cuenta regresiva', correct: true },
+        { text: 'Aclarar que la demanda excedió expectativas cuando aplica', correct: true }
+      ],
+      tutor: 'Escasez creíble = dato claro + coherencia.',
+      explanation: 'La escasez funciona cuando es real, específica y consistente.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Autoridad aplicada',
+      title: 'Autoridad aplicada en una frase',
+      instruction: 'Redactá una frase corta para presentar credenciales relevantes y abrir preguntas del cliente.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('trabajo hace') || v.includes('llevo') || v.includes('tengo experiencia')) &&
+          (v.includes('casos como el tuyo') || v.includes('clientes similares') || v.includes('situaciones como la tuya')) &&
+          (v.includes('si queres') || v.includes('si querés') || v.includes('si te parece')) &&
+          (v.includes('te explico el proceso') || v.includes('te cuento como trabajamos') || v.includes('vemos que opcion te conviene'))
+        );
+      },
+      tutor: 'Mostrá evidencia y dejá espacio a la decisión del otro.',
+      explanation: 'Ejemplo: “Trabajo hace años con casos como el tuyo; si querés, te explico el proceso y vemos qué opción te conviene según tus prioridades”.' // [file:28]
+    },
+    {
+      type: 'traffic',
+      badge: 'Consistencia',
+      title: 'Compromiso y consistencia',
+      instruction: 'Indicá si las acciones son correctas o incorrectas para generar compromiso gradual.',
+      items: [
+        { text: 'Proponer una acción pequeña y fácil antes de la propuesta principal', color: 'green' },
+        { text: 'Pedir el máximo compromiso desde el primer minuto', color: 'red' },
+        { text: 'Alinear el paso pequeño con el interés real del cliente', color: 'green' }
+      ],
+      tutor: 'Primero asegurá un “sí” coherente y accesible.',
+      explanation: 'Los pasos pequeños abren camino a decisiones mayores por consistencia.' // [file:28]
+    },
+    {
+      type: 'text',
+      badge: 'Deseo',
+      title: 'Despertar deseo con beneficios',
+      instruction: 'Elegí una necesidad (seguridad, salud, crecimiento personal, amor/compañía, autenticidad) y redactá un argumento de 2 líneas que active deseo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneNecesidad = ['seguridad', 'salud', 'crecimiento personal', 'amor', 'compañia', 'compañía', 'autenticidad'].some(n => v.includes(n));
+        return (
+          tieneNecesidad &&
+          (v.includes('ayuda a') || v.includes('te permite') || v.includes('vas a')) &&
+          (v.includes('mejora') || v.includes('avances concretos') || v.includes('transformacion') || v.includes('transformación'))
+        );
+      },
+      tutor: 'Pintá el “después”: qué mejora concreta obtiene la persona.',
+      explanation: 'Ejemplo (crecimiento personal): “Esto te ayuda a mejorar X en poco tiempo, con un plan claro y acompañamiento. Vas a notar avances concretos y sentir que recuperás control sobre tu progreso.”' // [file:28]
+    },
+    {
+      type: 'checklist',
+      badge: 'Cierre y trato',
+      title: 'Cierre con buen trato',
+      instruction: 'Marcá conductas que dejan una buena impresión incluso si hoy no compra.',
+      items: [
+        { text: 'Agradecer el tiempo y reconocer lo que valoró el cliente', correct: true },
+        { text: 'Presionar con culpa para que decida en el momento', correct: false },
+        { text: 'Ofrecer un paso siguiente simple y opcional', correct: true },
+        { text: 'Mantener un tono de aprecio sincero', correct: true }
+      ],
+      tutor: 'Si no compra hoy, dejá la puerta abierta con respeto y claridad.',
+      explanation: 'Un cierre respetuoso sostiene confianza y favorece futuras decisiones.' // [file:28]
+    }
+  ]
+
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
